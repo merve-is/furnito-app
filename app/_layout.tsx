@@ -1,12 +1,18 @@
-import '../global.css';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import React from 'react';
+
+import '../global.css';
 import { Stack } from 'expo-router';
 
-export default function Layout() {
+const Layout = () => {
   return (
-    <SafeAreaProvider>
-      <Stack />
-    </SafeAreaProvider>
+    <Stack>
+      <Stack.Screen name='(tabs)' options={{ headerShown: false }} />
+
+      <Stack.Screen name='product/[id]'
+      options={{ headerShown: false }}/>
+    </Stack>
+
   );
-}
+};
+export default Layout;
